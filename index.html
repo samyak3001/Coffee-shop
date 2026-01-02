@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SAMYAK Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <h2>SAMYAK Cafe</h2>
+  <div class="nav-buttons">
+    <button onclick="openManageMenu()">Manage Menu</button>
+    <button onclick="openSales()">Monthly Sales Report</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- MENU -->
+  <div class="menu" id="menu"></div>
+
+  <!-- CART -->
+  <div class="cart">
+    <h2>Cart</h2>
+    <div id="cartItems"></div>
+    <h3>Total: ₹<span id="total">0</span></h3>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="printBill()">Print Bill</button>
+    <button onclick="payNow()">Pay Now</button>
+  </div>
+
+</div>
+
+<!-- MANAGE MENU -->
+<div class="modal" id="menuModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <h3>Manage Menu</h3>
+
+    <input id="itemName" placeholder="Item Name">
+    <input id="itemPrice" type="number" placeholder="Price">
+    <input id="itemImg" placeholder="Image URL">
+
+    <select id="itemCategory">
+      <option>Hot Coffee</option>
+      <option>Tea & Other Drinks</option>
+      <option>Snacks & Bakery</option>
+      <option>Desserts</option>
+    </select>
+
+    <button onclick="addMenuItem()">Add Item</button>
+    <button class="danger" onclick="resetMenu()">Reset Menu</button>
+
+    <hr>
+    <div id="manageList"></div>
+  </div>
+</div>
+
+<!-- SALES REPORT -->
+<div class="modal" id="salesModal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <h3>Monthly Sales Report</h3>
+    <p>Total Orders: <b id="ordersCount">0</b></p>
+    <p>Total Revenue: ₹<b id="totalRevenue">0</b></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
